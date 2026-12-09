@@ -101,6 +101,27 @@ h1 {
   background: #ffbf3c;
 }
 
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.reset-btn {
+  padding: 10px 20px;
+  border: 2px solid #ffd166;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffd166;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.reset-btn:hover {
+  background: #2d2d44;
+}
+
 .cell.win {
   background: #06d6a0;
   color: #1e1e2f;

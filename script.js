@@ -5,6 +5,8 @@ const statusText = document.getElementById("status");
 const scoreXText = document.getElementById("scoreX");
 const scoreOText = document.getElementById("scoreO");
 const scoreDrawText = document.getElementById("scoreDraw");
+const restartBtn = document.getElementById("restartBtn");
+const resetBtn = document.getElementById("resetBtn");
 
 // Every row, column and diagonal that wins the game
 const winningLines = [
@@ -80,3 +82,25 @@ function handleCellClick(event) {
 cells.forEach((cell) => {
   cell.addEventListener("click", handleCellClick);
 });
+
+// Start a new round but keep the scores
+function restartGame() {
+  board = ["", "", "", "", "", "", "", "", ""];
+  currentPlayer = "X";
+  gameOver = false;
+  cells.forEach((cell) => {
+    cell.textContent = "";
+    cell.classList.remove("win");
+  });
+  statusText.textContent = "Player X's turn";
+}
+
+// Set all scores back to 0 and start a new round
+function resetScores() {
+  scores = { X: 0, O: 0, draw: 0 };
+  updateScoreboard();
+  restartGame();
+}
+
+restartBtn.addEventListener("click", restartGame);
+resetBtn.addEventListener("click", resetScores);
