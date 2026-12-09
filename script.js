@@ -12,6 +12,7 @@ const winningLines = [
 
 let board = ["", "", "", "", "", "", "", "", ""];
 let currentPlayer = "X";
+let gameOver = false;
 
 function checkWinner() {
   for (const [a, b, c] of winningLines) {
@@ -22,12 +23,16 @@ function checkWinner() {
   return false;
 }
 
+function isDraw() {
+  return board.every((value) => value !== "");
+}
+
 function handleCellClick(event) {
   const cell = event.target;
   const index = Number(cell.dataset.index);
 
-  // Ignore clicks on a cell that is already used
-  if (board[index] !== "") {
+  // Ignore clicks when the game ended or the cell is already used
+  if (gameOver || board[index] !== "") {
     return;
   }
 
@@ -36,6 +41,13 @@ function handleCellClick(event) {
 
   if (checkWinner()) {
     statusText.textContent = `Player ${currentPlayer} wins!`;
+    gameOver = true;
+    return;
+  }
+
+  if (isDraw()) {
+    statusText.textContent = "It's a draw!";
+    gameOver = true;
     return;
   }
 
