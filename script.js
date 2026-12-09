@@ -2,6 +2,9 @@
 
 const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
+const scoreXText = document.getElementById("scoreX");
+const scoreOText = document.getElementById("scoreO");
+const scoreDrawText = document.getElementById("scoreDraw");
 
 // Every row, column and diagonal that wins the game
 const winningLines = [
@@ -13,6 +16,13 @@ const winningLines = [
 let board = ["", "", "", "", "", "", "", "", ""];
 let currentPlayer = "X";
 let gameOver = false;
+let scores = { X: 0, O: 0, draw: 0 };
+
+function updateScoreboard() {
+  scoreXText.textContent = scores.X;
+  scoreOText.textContent = scores.O;
+  scoreDrawText.textContent = scores.draw;
+}
 
 // Returns the winning line (3 indexes), or null if nobody has won
 function checkWinner() {
@@ -49,12 +59,16 @@ function handleCellClick(event) {
   if (winningLine) {
     highlightLine(winningLine);
     statusText.textContent = `Player ${currentPlayer} wins!`;
+    scores[currentPlayer]++;
+    updateScoreboard();
     gameOver = true;
     return;
   }
 
   if (isDraw()) {
     statusText.textContent = "It's a draw!";
+    scores.draw++;
+    updateScoreboard();
     gameOver = true;
     return;
   }
