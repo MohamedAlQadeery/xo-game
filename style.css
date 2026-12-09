@@ -75,6 +75,11 @@ h1 {
   background: #ffbf3c;
 }
 
+.cell.win {
+  background: #06d6a0;
+  color: #1e1e2f;
+}
+
 @media (max-width: 400px) {
   h1 {
     font-size: 2rem;

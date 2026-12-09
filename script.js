@@ -14,13 +14,19 @@ let board = ["", "", "", "", "", "", "", "", ""];
 let currentPlayer = "X";
 let gameOver = false;
 
+// Returns the winning line (3 indexes), or null if nobody has won
 function checkWinner() {
-  for (const [a, b, c] of winningLines) {
+  for (const line of winningLines) {
+    const [a, b, c] = line;
     if (board[a] !== "" && board[a] === board[b] && board[a] === board[c]) {
-      return true;
+      return line;
     }
   }
-  return false;
+  return null;
+}
+
+function highlightLine(line) {
+  line.forEach((index) => cells[index].classList.add("win"));
 }
 
 function isDraw() {
@@ -39,7 +45,9 @@ function handleCellClick(event) {
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
 
-  if (checkWinner()) {
+  const winningLine = checkWinner();
+  if (winningLine) {
+    highlightLine(winningLine);
     statusText.textContent = `Player ${currentPlayer} wins!`;
     gameOver = true;
     return;
