@@ -33,6 +33,32 @@ h1 {
   color: #cfcfe0;
 }
 
+.scoreboard {
+  display: flex;
+  gap: 12px;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #2d2d44;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  color: #cfcfe0;
+}
+
+.score-value {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #ffd166;
+}
+
 .board {
   display: grid;
   grid-template-columns: repeat(3, 100px);
